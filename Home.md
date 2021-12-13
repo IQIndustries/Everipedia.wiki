@@ -7,12 +7,19 @@ Welcome to the Everipedia wiki!
 
 ### craft txs without broadcasting
 ```
-cleos -u http://eos.eosn.io set contract everipediaiq . -s -j -d -p everipediaiq@active > tx.txt
-cleos -u http://eos.eosn.io push action everipediaiq setmaxsupply '["21000000000.000 IQ"]' -s -j -d -p everipediaiq@active > tx2.txt
+cleos -u http://eos.eosn.io set contract everipediaiq . -s -j -d -p everipediaiq@active > tx.json
+cleos -u http://eos.eosn.io push action everipediaiq setmaxsupply '["21000000000.000 IQ"]' -s -j -d -p everipediaiq@active > tx2.json
 ```
 
-### modify bash script
-1. copy tx.txt in trx, and replace expiration
+
+### Option A)
+1. replace tx.json expiration to future date (1 day or so)
+```
+cleos -u http://eos.eosn.io multisig propose_trx prop22 '[ { "actor": "travisjmoore", "permission": "active" }, { "actor": "samkazsamkaz", "permission": "active" } ]' tx.json kesaritooooo -p kesaritooooo@active
+```
+
+### Option B) modify bash script
+1. copy tx.json in trx, and replace expiration
 2. add the requesters
 3. execute sh msig.sh
 
