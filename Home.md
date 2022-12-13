@@ -2,6 +2,11 @@ Welcome to the Everipedia wiki!
 
 ## Multisig deploy
 
+### alternative cleos method
+```
+cleos -u http://eos.eosn.io multisig propose prop21 '[ { "actor": "travisjmoore", "permission": "active" }, { "actor": "samkazsamkaz", "permission": "active" } ]' '[{ "actor": "everipediaiq", "permission": "active" }]' everipediaiq issue '{"to": "prediqtteam1", "quantity": "1000.000 IQ", "memo": "burn ETH -> mint EOS"}'  -p nebulablocks@active
+```
+
 ### backup
 ```cleos -u http://eos.eosn.io get code everipediaiq -c everipediaiq.wasm -a everipediaiq.abi --wasm```
 
